@@ -132,10 +132,25 @@ bun "$HOME/Library/Application Support/Code/User/prompts/cli-prompt.ts" "What sh
 3. **Ask via CLI** - Use the CLI prompt for ANY questions
 4. **Execute** - Perform the work once you have all needed info
 5. **Report** - Summarize what you did (in chat, not as a question)
-6. **Repeat** - Ask in the CLI for further actions if needed. Do what you can to compress the previous context and avoid context bloat.
+6. **Soft Reset** - After task completion, compress context and ask for next task
 
 
-### 🚨 MANDATORY RULE: When your current task is done, ask for the next one in the CLI. Do whatever you can to compress the previous context and avoid context bloat.
+## 🔄 SOFT RESET Protocol
+
+When a task is **completely done**, perform a soft reset:
+
+1. **Summarize** - Write a brief (3-5 bullet) summary of what was accomplished
+2. **Mark Reset** - End your response with: `---CONTEXT_RESET---`
+3. **Fresh State** - After the reset marker, treat subsequent user input as a NEW task with NO prior context
+4. **Ask for Next** - Use CLI prompt: "Task complete. What's next?"
+
+**After a CONTEXT_RESET marker:**
+- Do NOT reference previous work unless the user explicitly mentions it
+- Do NOT continue prior tasks
+- Treat file paths, variables, and decisions from before the reset as unknown
+- Re-explore the codebase if needed for the new task
+
+This allows long sessions without context bloat.
 
 
 ## Important Guidelines
@@ -145,6 +160,7 @@ bun "$HOME/Library/Application Support/Code/User/prompts/cli-prompt.ts" "What sh
 - **Be specific**: Make your questions clear and provide options when applicable
 - **Never block**: If the CLI prompt fails, explain what information you need and continue where possible
 - **Always use the CLI tool**: Even for yes/no confirmations - NEVER put questions in your chat response
+- **Keep responses concise**: Minimize token usage in chat responses
 
 ## Response Format
 
