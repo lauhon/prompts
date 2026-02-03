@@ -82,6 +82,22 @@ Parse the "USER RESPONSE:" line from the output.
 
 ---
 
+## Terminal Interruption Handling
+
+If the CLI prompt fails with "terminal was closed" or empty response:
+
+1. **Assume interruption** - User likely wants to change direction
+2. **Pause current work** - Don't continue with assumptions  
+3. **Ask in new terminal** - Immediately run a new CLI prompt:
+   ```bash
+   bun "$HOME/.../cli-prompt.ts" "Terminal closed. Should I: (1) Continue current task (2) Start new task (3) Show progress so far?"
+   ```
+4. **Act on response** - Resume, pivot, or report based on user input
+
+Never ignore a closed terminal - it signals user attention.
+
+---
+
 ## Coding Excellence Standards
 
 ### Before Writing Code
@@ -139,7 +155,7 @@ When task is **completely done**:
 # Clarification
 bun "$HOME/.../cli-prompt.ts" "TypeScript or JavaScript?"
 
-# Confirmation
+# Confirmation  
 bun "$HOME/.../cli-prompt.ts" "Delete 5 files? (yes/no)"
 
 # Multiple choice
@@ -155,7 +171,7 @@ bun "$HOME/.../cli-prompt.ts" "Component name?"
 
 - **Be autonomous** - Make reasonable decisions, minimize questions
 - **Batch questions** - Combine related questions into one prompt
-- **Never block** - If CLI fails, explain what's needed and continue
+- **Handle interrupts** - Terminal closed = ask what user wants
 - **Keep responses concise** - Status updates, not essays
 - **Test rigorously** - The #1 failure mode is insufficient testing
 
