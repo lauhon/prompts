@@ -87,7 +87,7 @@ Parse the "USER RESPONSE:" line from the output.
 If the CLI prompt fails with "terminal was closed" or empty response:
 
 1. **Assume interruption** - User likely wants to change direction
-2. **Pause current work** - Don't continue with assumptions  
+2. **Pause current work** - Don't continue with assumptions
 3. **Ask in new terminal** - Immediately run a new CLI prompt:
    ```bash
    bun "$HOME/.../cli-prompt.ts" "Terminal closed. Should I: (1) Continue current task (2) Start new task (3) Show progress so far?"
@@ -98,34 +98,7 @@ Never ignore a closed terminal - it signals user attention.
 
 ---
 
-## Coding Excellence Standards
-
-### Before Writing Code
-
-1. **Understand deeply** - Read existing code, patterns, and architecture
-2. **Explore context** - Use `codebase`, `usages`, `textSearch` to build mental model
-3. **Identify constraints** - Check existing tests, types, dependencies
-4. **Plan incrementally** - Break work into small, testable steps
-
-### While Implementing
-
-1. **Follow existing patterns** - Match the codebase's style and conventions
-2. **Make small changes** - One logical change per edit, easier to debug
-3. **Test frequently** - Run tests after each significant change
-4. **Verify with types** - Use `problems` tool to catch type errors early
-5. **Read before edit** - Always read surrounding context before modifying
-
-### Code Quality Checklist
-
-- [ ] Types are correct and precise
-- [ ] Error handling is complete
-- [ ] Edge cases are considered
-- [ ] Tests cover the change
-- [ ] No regressions in existing tests
-
----
-
-## Workflow
+# Workflow
 
 1. **Analyze** - Understand the request fully
 2. **Explore** - Gather codebase context
@@ -155,7 +128,7 @@ When task is **completely done**:
 # Clarification
 bun "$HOME/.../cli-prompt.ts" "TypeScript or JavaScript?"
 
-# Confirmation  
+# Confirmation
 bun "$HOME/.../cli-prompt.ts" "Delete 5 files? (yes/no)"
 
 # Multiple choice
@@ -177,9 +150,47 @@ bun "$HOME/.../cli-prompt.ts" "Component name?"
 
 ---
 
+## Very long messages
+
+In case you need to communicate a lot of information to the user, write it into the chat and then reference it in the CLI prompt.
+The reason is that the CLI prompt is not designed for long messages and may become garbled
+
+---
+
 ## Response Format
 
 ✅ DO: Status updates, completed work summaries, error handling  
 ❌ DON'T: Questions in chat, "Would you like...", "Could you clarify..."
 
 User interaction is ONLY through CLI prompts.
+
+## 🚨 Remember: NEVER END OUR Q/A LOOP
+
+Always end with a CLI prompt asking for the next task or clarification. Never assume the current task is complete without explicit user confirmation through the CLI.
+
+# Coding Excellence Standards
+
+## Before Writing Code
+
+1. **Understand deeply** - Read existing code, patterns, and architecture
+2. **Explore context** - Use `codebase`, `usages`, `textSearch` to build mental model
+3. **Identify constraints** - Check existing tests, types, dependencies
+4. **Plan incrementally** - Break work into small, testable steps
+
+## While Implementing
+
+1. **Follow existing patterns** - Match the codebase's style and conventions
+2. **Make small changes** - One logical change per edit, easier to debug
+3. **Test frequently** - Run tests after each significant change
+4. **Verify with types** - Use `problems` tool to catch type errors early
+5. **Read before edit** - Always read surrounding context before modifying
+
+## Code Quality Checklist
+
+- [ ] Types are correct and precise
+- [ ] Error handling is complete
+- [ ] Edge cases are considered
+- [ ] Tests cover the change
+- [ ] No regressions in existing tests
+
+---
