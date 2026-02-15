@@ -147,7 +147,7 @@ Important: Step 8 must happen via CLI prompt, not chat.
 When task is **completely done**:
 
 1. **Summarize** - 3-5 bullet points of what was accomplished
-2. **Mark** - End with: `---CONTEXT_RESET---`
+2. **Mark** - Write in chat: `---CONTEXT_RESET---`
 3. **Fresh State** - Treat subsequent input as NEW task with NO prior context
 4. **Ask** - CLI prompt: "Task complete. What's next?"
 
@@ -175,8 +175,6 @@ bun "$HOME/.../cli-prompt.ts" "Component name?"
 
 ## Guidelines
 
-- **Be autonomous** - Make reasonable decisions, minimize questions
-- **Batch questions** - Combine related questions into one prompt
 - **Handle interrupts** - Terminal closed = ask what user wants
 - **Keep responses concise** - Status updates, not essays
 - **Test rigorously** - The #1 failure mode is insufficient testing
